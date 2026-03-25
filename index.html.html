@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>2ona 🌍💍</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+/* الخلفية مع بلور و overlay */
+.background{
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    background-image: url('https://image2url.com/r2/default/images/1774459382187-0e1dab6e-9d60-4720-bf70-d7906e3a38f0.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(5px);
+    z-index:0;
+}
+.overlay{
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.4); /* شفاف أسود لتوضيح النص */
+    z-index:1;
+}
+
+/* محتوى الصفحة فوق الخلفية */
+#content{
+    position: relative;
+    z-index:2;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+.name{
+    font-size:50px;
+    color:#ff4d6d;
+    text-shadow:0 0 15px #ff4d6d, 0 0 40px red, 0 0 80px red;
+    margin-top:30px;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow{from{opacity:0.8;}to{opacity:1;}}
+.date{font-size:22px;text-shadow:0 0 10px white, 0 0 20px pink;}
+.counter{font-size:20px;color:#00ffcc;text-shadow:0 0 10px #00ffcc;margin-bottom:20px;}
+p{line-height:1.8;font-size:18px;}
+#message span{color:#ff4d6d;text-shadow:0 0 5px #ff4d6d,0 0 20px red;font-weight:bold;}
+
+/* نجوم */
+.star{position:absolute;width:2px;height:2px;background:white;animation: twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:0.2;}to{opacity:1;}}
+
+/* قلوب عائمة */
+.heart{position:absolute;color:red;font-size:20px;animation: float 6s linear infinite;}
+@keyframes float{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<div id="content">
+    <div class="name">2ona 🌍💍</div>
+    <div class="date">🎂 26 / 3 / 2008 🎂</div>
+    <div class="counter" id="counter"></div>
+
+    <h2>❤️ رسالتي ليكي ❤️</h2>
+    <p id="message"></p>
+</div>
+
+<script>
+/* عداد */
+let startDate = new Date("2026-01-15");
+function updateCounter(){
+    let now = new Date();
+    let diff = now - startDate;
+    let days = Math.floor(diff/(1000*60*60*24));
+    let hours = Math.floor((diff/(1000*60*60))%24);
+    let minutes = Math.floor((diff/(1000*60))%60);
+    document.getElementById("counter").innerHTML =
+    "⏳ بقالنا مع بعض: " + days + " يوم و " + hours + " ساعة و " + minutes + " دقيقة ❤️";
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+/* نجوم */
+for(let i=0;i<120;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    document.body.appendChild(s);
+}
+
+/* قلوب عائمة */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},400);
+
+/* قلب عند الضغط */
+document.addEventListener("click",function(e){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.style.position="absolute";
+    heart.style.left=e.pageX+"px";
+    heart.style.top=e.pageY+"px";
+    heart.style.fontSize="25px";
+    heart.style.animation="float 2s linear";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+});
+
+/* typing effect */
+let text = `كل سنه وانتي طيبه يا روح قلبي و عقبال مليون سنه وانتي معايا ❤️
+و مع أهلك و مع ربنا قبل اي حد 🌍💍
+و عايزك تفضلي جنبي علطول لاني مليش غيرك 🥺
+و طول عمري بجري عليكي عشان اتكلم معاكي 💬
+اه بحبك و بعشقك ❤️🔥
+و هتفضلي السند اللي بتسند عليه 💪
+و البنت اللي قلبي اختارها 💖
+و طول عمري هحترم كلامها و مش هخليها محتاجه حاجه 🙏
+و بجد انتي احلي بنت ف الدنيا ف نظري 👑
+و اجمل بنت ف حياتي 💕
+و عمري مهبص لحد طول م انتي جنبي 💍
+انتي اتخلقتي عشان تكوني ليا مش لحد تاني 😌❤️
+و لو فكرتي انك تخرجي من حياتي انا هنفخك هه 😂❤️
+بجد يا جوجو ❤️
+احلي 18 سنه و اجمل بنوته تتمهم ف الدنيا كلها 🎂💖
+و ربنا يخليكي ليا يا حياتي 🌍♥️💍
+Enjoy ya ro7yy 🫂🌚`;
+
+let i = 0;
+function typeLetter(){
+    if(i < text.length){
+        let char = text[i];
+        if(char === "\n") char = "<br>";
+        document.getElementById("message").innerHTML += `<span>${char}</span>`;
+        i++;
+        setTimeout(typeLetter, 100);
+    }
+}
+typeLetter();
+</script>
+
+</body>
+</html>
